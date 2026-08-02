@@ -66,6 +66,22 @@
           <label><input type="radio" name="sundayMorningPlan" value="Other"> Other</label>
         </div>
 
+        <div class="question-group">
+          <h3>For lunch on Saturday, what sounds best?</h3>
+          <label><input type="radio" name="lunchPreference" value="Up for anything as long as there is food" required> Up for anything as long as there is food</label>
+          <label><input type="radio" name="lunchPreference" value="Veggies only"> Veggies only</label>
+          <label><input type="radio" name="lunchPreference" value="Vegan only"> Vegan only</label>
+          <label><input type="radio" name="lunchPreference" value="Other"> Other</label>
+        </div>
+
+        <div class="question-group">
+          <h3>Any allergies or meats you cannot eat?</h3>
+          <label class="inline-field">
+            <span>Tell us here:</span>
+            <input type="text" id="dietary-restrictions" name="dietaryRestrictions" placeholder="e.g. gluten allergy, no pork, no shellfish">
+          </label>
+        </div>
+
         <button type="submit" class="primary-button">Submit response</button>
       </form>
     </section>
@@ -73,7 +89,6 @@
     <section class="card results-card hidden" id="results-card">
       <h2>Current poll results</h2>
       <div id="results-list" class="results-list"></div>
-      <button id="reset-button" class="secondary-button">Reset votes</button>
     </section>
   </main>
 
