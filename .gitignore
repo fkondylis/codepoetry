@@ -87,6 +87,7 @@
 # in dashboards, markdown notebooks, bookdown etc.
 !/**/*.css
 !/**/*.js
+!/**/*.html
 
 #Bash scripts
 !/**/*.sh
@@ -94,8 +95,8 @@
 # .yml and .yaml files
 # These files sometimes have credentials, so only unignore these lines by removing
 # the "#" below after you checked your .yml/.yaml files for sensitive content
-#!/**/*.yml
-#!/**/*.yaml
+!/**/*.yml
+!/**/*.yaml
 
 
 

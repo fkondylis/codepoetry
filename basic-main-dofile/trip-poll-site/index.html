@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Women's Leadership in Running: A Retreat in the Plains, VA</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <h1>Women's Leadership in Running</h1>
+      <p>A Retreat in the Plains, VA</p>
+    </header>
+
+    <section class="card poll-card">
+      <h2>Tell us about your Saturday plans</h2>
+      <form id="poll-form">
+        <div class="question-group">
+          <h3>When do you plan to arrive on Saturday?</h3>
+          <label><input type="radio" name="arrivalTime" value="Morning" required> Morning</label>
+          <label><input type="radio" name="arrivalTime" value="Midday"> Midday</label>
+          <label><input type="radio" name="arrivalTime" value="Afternoon"> Afternoon</label>
+          <label><input type="radio" name="arrivalTime" value="Evening"> Evening</label>
+        </div>
+
+        <div class="question-group">
+          <h3>Would you be interested in spending Saturday afternoon at a winery or brewery?</h3>
+          <label><input type="radio" name="wineryInterest" value="Yes" required> Yes</label>
+          <label><input type="radio" name="wineryInterest" value="No"> No</label>
+          <label><input type="radio" name="wineryInterest" value="Maybe"> Maybe</label>
+        </div>
+
+        <div class="question-group">
+          <h3>Do you have a preferred winery or brewery in the area?</h3>
+          <label class="inline-field">
+            <span>Yes, I prefer:</span>
+            <input type="text" id="preferred-place" name="preferredPlace" placeholder="Name of winery or brewery">
+          </label>
+        </div>
+
+        <div class="question-group">
+          <h3>What dinner option sounds best?</h3>
+          <label><input type="radio" name="dinnerOption" value="Dinner at the house" required> Dinner at the house (pasta + salad)</label>
+          <label><input type="radio" name="dinnerOption" value="Dinner in town"> Dinner in town (King Street Oyster Bar)</label>
+          <label><input type="radio" name="dinnerOption" value="Dinner at a winery"> Dinner at a winery</label>
+          <label><input type="radio" name="dinnerOption" value="Other"> Other</label>
+          <label class="inline-field">
+            <span>If winery/other, specify:</span>
+            <input type="text" id="dinner-detail" name="dinnerDetail" placeholder="Details for winery or other option">
+          </label>
+        </div>
+
+        <div class="question-group">
+          <h3>Do you plan to spend the night Saturday to Sunday?</h3>
+          <label><input type="radio" name="overnightStay" value="Yes" required> Yes</label>
+          <label><input type="radio" name="overnightStay" value="No"> No</label>
+          <label><input type="radio" name="overnightStay" value="Maybe"> Maybe</label>
+        </div>
+
+        <div class="question-group">
+          <h3>On Sunday morning, what sounds appealing?</h3>
+          <label><input type="radio" name="sundayMorningPlan" value="Bike" required> Bike</label>
+          <label><input type="radio" name="sundayMorningPlan" value="Run"> Run</label>
+          <label><input type="radio" name="sundayMorningPlan" value="Hang out by the pool"> Hang out by the pool</label>
+          <label><input type="radio" name="sundayMorningPlan" value="Other"> Other</label>
+        </div>
+
+        <button type="submit" class="primary-button">Submit response</button>
+      </form>
+    </section>
+
+    <section class="card results-card hidden" id="results-card">
+      <h2>Current poll results</h2>
+      <div id="results-list" class="results-list"></div>
+      <button id="reset-button" class="secondary-button">Reset votes</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
