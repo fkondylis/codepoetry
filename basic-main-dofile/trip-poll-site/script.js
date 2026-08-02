@@ -5,6 +5,7 @@ const preferredPlaceInput = document.getElementById('preferred-place');
 const dinnerDetailInput = document.getElementById('dinner-detail');
 const dietaryRestrictionsInput = document.getElementById('dietary-restrictions');
 const storageKey = 'tripPollVotesV2';
+const pollApiUrl = 'https://script.google.com/macros/s/AKfycbzbtfATqlAv0RjWCIm94FCRXgQw1rJfn1DGn55xEIcodee2_I0Tu-5LCu4Wui0E9UNV/exec';
 
 const questionDefinitions = {
   arrivalTime: ['Morning', 'Midday', 'Afternoon', 'Evening'],
@@ -24,9 +25,10 @@ const questionTitles = {
   lunchPreference: 'Lunch preference',
 };
 
-const votes = loadVotes();
-const preferences = loadPreferences();
-renderResults();
+let votes = createDefaultVotes();
+let preferences = createDefaultPreferences();
+
+initializePoll();
 
 function createDefaultVotes() {
   return Object.fromEntries(
@@ -60,6 +62,16 @@ function normalizeVotes(parsed) {
   }, {});
 }
 
+function normalizePreferences(parsed) {
+  return {
+    ...createDefaultPreferences(),
+    ...(parsed || {}),
+    preferredPlaces: Array.isArray(parsed?.preferredPlaces) ? parsed.preferredPlaces : [],
+    dinnerDetails: Array.isArray(parsed?.dinnerDetails) ? parsed.dinnerDetails : [],
+    dietaryRestrictions: Array.isArray(parsed?.dietaryRestrictions) ? parsed.dietaryRestrictions : [],
+  };
+}
+
 function loadVotes() {
   try {
     const stored = localStorage.getItem(storageKey);
@@ -81,13 +93,7 @@ function loadPreferences() {
       return createDefaultPreferences();
     }
     const parsed = JSON.parse(stored);
-    return {
-      ...createDefaultPreferences(),
-      ...parsed,
-      preferredPlaces: Array.isArray(parsed?.preferredPlaces) ? parsed.preferredPlaces : [],
-      dinnerDetails: Array.isArray(parsed?.dinnerDetails) ? parsed.dinnerDetails : [],
-      dietaryRestrictions: Array.isArray(parsed?.dietaryRestrictions) ? parsed.dietaryRestrictions : [],
-    };
+    return normalizePreferences(parsed);
   } catch (error) {
     console.warn('Could not load saved preferences:', error);
     return createDefaultPreferences();
@@ -100,6 +106,59 @@ function saveVotes() {
 
 function savePreferences() {
   localStorage.setItem(`${storageKey}-preferences`, JSON.stringify(preferences));
+}
+
+async function initializePoll() {
+  const remoteState = await loadRemoteState();
+  if (remoteState) {
+    votes = normalizeVotes(remoteState.votes);
+    preferences = normalizePreferences(remoteState.preferences);
+  } else {
+    votes = loadVotes();
+    preferences = loadPreferences();
+  }
+  renderResults();
+}
+
+async function loadRemoteState() {
+  if (!pollApiUrl) {
+    return null;
+  }
+
+  try {
+    const response = await fetch(pollApiUrl, { method: 'GET' });
+    if (!response.ok) {
+      throw new Error(`Request failed with ${response.status}`);
+    }
+
+    return await response.json();
+  } catch (error) {
+    console.warn('Could not load shared poll state:', error);
+    return null;
+  }
+}
+
+async function saveRemoteState() {
+  if (!pollApiUrl) {
+    return false;
+  }
+
+  try {
+    const response = await fetch(pollApiUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ votes, preferences }),
+    });
+
+    if (!response.ok) {
+      throw new Error(`Request failed with ${response.status}`);
+    }
+
+    return true;
+  } catch (error) {
+    console.warn('Could not sync shared poll state:', error);
+    return false;
+  }
 }
 
 function getQuestionTotal(question) {
@@ -185,7 +244,7 @@ function renderResults() {
   resultsCard.classList.toggle('hidden', !hasAnyVotes());
 }
 
-form.addEventListener('submit', (event) => {
+form.addEventListener('submit', async (event) => {
   event.preventDefault();
 
   votes.arrivalTime[form.arrivalTime.value] = (votes.arrivalTime[form.arrivalTime.value] || 0) + 1;
@@ -212,6 +271,7 @@ form.addEventListener('submit', (event) => {
 
   saveVotes();
   savePreferences();
+  await saveRemoteState();
   renderResults();
   form.reset();
 });
