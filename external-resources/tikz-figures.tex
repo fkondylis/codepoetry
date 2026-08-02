@@ -1,0 +1,64 @@
+% TikZ examples for coding-agent workflows and diagrams
+\documentclass[tikz,border=10pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes, shapes.misc, backgrounds}
+
+\tikzset{
+  box/.style={draw, rounded corners, align=center, minimum width=28mm, minimum height=10mm, font=\small},
+  arrow/.style={-{Stealth[length=3mm,width=2mm]}, line width=0.6pt},
+  cloud/.style={draw, cloud, cloud puffs=12, cloud ignores aspect, minimum width=28mm, text width=26mm, align=center, font=\small},
+}
+
+\begin{document}
+
+% Example 1: workflow flowchart
+\begin{tikzpicture}[node distance=16mm and 28mm, every label/.style={font=\small}]
+  \node[box] (data) {Raw data};
+  \node[box, below=of data] (clean) {Data cleaning};
+  \node[box, below=of clean] (train) {Model training};
+  \node[box, below=of train] (eval) {Evaluation};
+  \node[cloud, right=of train, xshift=16mm] (results) {Results \\\& plots};
+
+  \draw[arrow] (data) -- (clean);
+  \draw[arrow] (clean) -- (train);
+  \draw[arrow] (train) -- (eval);
+  \draw[arrow] (train) -- (results);
+  \draw[arrow] (results.west) |- (eval.east);
+\end{tikzpicture}
+
+\vspace{10mm}
+
+% Example 2: causal DAG
+\begin{tikzpicture}[node distance=20mm and 28mm, every node/.style={font=\small}]
+  \node[box] (treatment) {Treatment};
+  \node[box, right=of treatment] (mediator) {Mediator};
+  \node[box, right=of mediator] (outcome) {Outcome};
+  \node[box, above=of mediator] (confounder) {Confounder};
+
+  \draw[arrow] (treatment) -- (mediator) node[midway, above] {changes};
+  \draw[arrow] (mediator) -- (outcome) node[midway, above] {drives};
+  \draw[arrow] (confounder) -- (treatment);
+  \draw[arrow] (confounder) -- (outcome);
+  \draw[arrow, dashed] (treatment) to[bend left=25] node[midway, above] {direct effect} (outcome);
+\end{tikzpicture}
+
+\vspace{10mm}
+
+% Example 3: set overlap diagram
+\begin{tikzpicture}[scale=1, every node/.style={font=\small}]
+  \begin{scope}[blend group=screen]
+    \fill[red!45!white]  (-1,0) circle (1.2cm);
+    \fill[green!45!white](1,0) circle (1.2cm);
+    \fill[blue!45!white] (0,-1) circle (1.2cm);
+  \end{scope}
+
+  \node at (-1.6,0.9) {A};
+  \node at (1.6,0.9) {B};
+  \node at (0,-1.8) {C};
+  \node[align=center] at (0,0.4) {A $\cap$ B};
+  \node[align=center] at (0.5,-0.4) {B $\cap$ C};
+  \node[align=center] at (-0.5,-0.4) {A $\cap$ C};
+  \node at (0,-0.1) {A $\cap$ B $\cap$ C};
+\end{tikzpicture}
+
+\end{document}
